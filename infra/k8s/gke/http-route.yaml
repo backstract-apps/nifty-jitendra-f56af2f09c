@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: nifty-jitendra-f56af2f09c-route
+  namespace: apps-dev
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ap-southeast-1-backstractelb-069c81-coll-43f9a3854c7748159eaf22a40c4b18e6
+      backendRefs:
+        - name: nifty-jitendra-f56af2f09c-srv
+          port: 80
